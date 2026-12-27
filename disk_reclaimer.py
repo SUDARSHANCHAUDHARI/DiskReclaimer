@@ -8,7 +8,7 @@ use. Dry-run by default; --purge deletes them (they rebuild). Stdlib only.
 Targets: node_modules, build, .gradle, DerivedData, Pods, .next, dist, .dart_tool
 
 Usage:
-  python3 disk_reclaimer.py                 # scan + report (dry-run), default root
+  python3 disk_reclaimer.py                 # scan + report (dry-run), current folder
   python3 disk_reclaimer.py --root PATH
   python3 disk_reclaimer.py --purge         # delete after showing + typed 'yes' (skips git-tracked dirs)
   python3 disk_reclaimer.py --purge --yes   # no prompt
@@ -25,7 +25,7 @@ from collections import defaultdict
 TARGETS = {"node_modules", "build", ".gradle", "DerivedData", "Pods", ".next", "dist", ".dart_tool"}
 W, B, DIM, G, Y, R = "\033[0m", "\033[1m", "\033[90m", "\033[32m", "\033[33m", "\033[31m"
 ABOUT = ("\n  DiskReclaimer v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
-         "  © 2026 SudarshanTechLabs. All rights reserved.\n  sunny.sudarshan@gmail.com\n")
+         "  © 2026 SudarshanTechLabs. MIT License.\n  sunny.sudarshan@gmail.com\n")
 
 
 def dir_size_kb(path: Path) -> int:
@@ -70,7 +70,7 @@ def main():
     if "--about" in sys.argv:
         print(ABOUT); return
     ap = argparse.ArgumentParser(description="DiskReclaimer — purge regenerable build dirs")
-    ap.add_argument("--root", default=str(Path.home() / "SUDARSHAN_CODE" / "sudarshan_repos"))
+    ap.add_argument("--root", default=str(Path.cwd()), help="folder to scan (default: current folder)")
     ap.add_argument("--purge", action="store_true", help="delete the found dirs")
     ap.add_argument("--yes", action="store_true", help="skip the purge confirmation prompt")
     ap.add_argument("--top", type=int, default=20)

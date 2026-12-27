@@ -20,7 +20,7 @@ _Screenshot coming soon._
 
 ## Installation
 
-Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
+Clone the repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
 
 ```bash
 git clone https://github.com/SUDARSHANCHAUDHARI/DiskReclaimer.git
@@ -30,7 +30,7 @@ cd DiskReclaimer
 ## Usage
 
 ```bash
-python3 disk_reclaimer.py                 # scan + report (dry-run), default root
+python3 disk_reclaimer.py                 # scan + report (dry-run), current folder
 python3 disk_reclaimer.py --root PATH
 python3 disk_reclaimer.py --purge         # delete after showing (regenerable dirs)
 python3 disk_reclaimer.py --about
@@ -42,7 +42,7 @@ python3 disk_reclaimer.py --about
 
 ## Tools catalog
 
-Part of the private [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
+Part of the [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
 
 ## About
 
